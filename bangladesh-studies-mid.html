@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangladesh Studies — Mid Exam Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #006A4E;
+    --red: #F42A41;
+    --cream: #FDF8F0;
+    --dark-green: #004535;
+    --light-green: #e6f5f0;
+    --red-light: #fff0f1;
+    --gold: #c8a84b;
+    --text: #1a1a1a;
+    --muted: #5a6a65;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Lora', Georgia, serif;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green);
+    position: relative;
+    padding: 60px 24px 50px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.03) 40px,
+      rgba(255,255,255,0.03) 80px
+    );
+  }
+
+  /* Red sun circle */
+  .sun {
+    width: 130px;
+    height: 130px;
+    background: var(--red);
+    border-radius: 50%;
+    margin: 0 auto 28px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 16px rgba(244,42,65,0.18), 0 0 60px rgba(244,42,65,0.35);
+    animation: pulse 3s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sun span {
+    font-size: 52px;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 16px rgba(244,42,65,0.18), 0 0 60px rgba(244,42,65,0.35); }
+    50% { box-shadow: 0 0 0 24px rgba(244,42,65,0.10), 0 0 90px rgba(244,42,65,0.5); }
+  }
+
+  .hero-label {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 10px;
+    position: relative; z-index: 1;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 54px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    position: relative; z-index: 1;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span {
+    color: var(--red);
+    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+  }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    font-style: italic;
+    position: relative; z-index: 1;
+    margin-top: 10px;
+  }
+
+  /* ── NAV TABS ── */
+  .tab-nav {
+    background: var(--dark-green);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--red);
+  }
+
+  .tab-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 14px 20px;
+    color: rgba(255,255,255,0.65);
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: all 0.25s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  .tab-btn.active { color: var(--red); border-bottom-color: var(--red); background: rgba(244,42,65,0.08); }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    padding: 40px 20px 60px;
+    max-width: 860px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .chapter-badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 900;
+    color: var(--green);
+    margin-bottom: 32px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--green);
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: var(--red);
+  }
+
+  /* ── TOPIC CARD ── */
+  .topic {
+    margin-bottom: 28px;
+    border-left: 4px solid var(--green);
+    background: #fff;
+    border-radius: 0 10px 10px 0;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,106,78,0.07);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .topic:hover {
+    box-shadow: 0 6px 24px rgba(0,106,78,0.13);
+    transform: translateX(3px);
+  }
+
+  .topic:nth-child(even) { border-left-color: var(--red); }
+
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    background: linear-gradient(90deg, var(--light-green), #fff);
+  }
+
+  .topic:nth-child(even) .topic-header {
+    background: linear-gradient(90deg, var(--red-light), #fff);
+  }
+
+  .topic-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .topic:nth-child(even) .topic-num { background: var(--red); }
+
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark-green);
+    flex: 1;
+  }
+
+  .topic:nth-child(even) .topic-title { color: #8b0000; }
+
+  .chevron {
+    width: 20px;
+    height: 20px;
+    color: var(--muted);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+
+  .topic.open .chevron { transform: rotate(180deg); }
+
+  .topic-body {
+    display: none;
+    padding: 0 20px 20px 20px;
+  }
+
+  .topic.open .topic-body { display: block; }
+
+  .definition {
+    background: linear-gradient(135deg, var(--light-green), #f0fbf7);
+    border-left: 3px solid var(--green);
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-style: italic;
+    color: var(--dark-green);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .topic:nth-child(even) .definition {
+    background: linear-gradient(135deg, var(--red-light), #fff5f5);
+    border-left-color: var(--red);
+    color: #6b0000;
+  }
+
+  .points { list-style: none; }
+
+  .points li {
+    padding: 9px 0 9px 26px;
+    border-bottom: 1px dashed rgba(0,106,78,0.12);
+    font-size: 14px;
+    line-height: 1.65;
+    position: relative;
+    color: #2a2a2a;
+  }
+
+  .points li:last-child { border-bottom: none; }
+
+  .points li::before {
+    content: '●';
+    color: var(--green);
+    position: absolute;
+    left: 6px;
+    top: 10px;
+    font-size: 8px;
+  }
+
+  .topic:nth-child(even) .points li::before { color: var(--red); }
+
+  .points li strong {
+    color: var(--dark-green);
+    font-weight: 600;
+  }
+
+  .topic:nth-child(even) .points li strong { color: #7a0000; }
+
+  /* ── TABLE ── */
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13.5px;
+  }
+
+  .styled-table th {
+    background: var(--green);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+
+  .styled-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(0,106,78,0.1);
+    vertical-align: top;
+  }
+
+  .styled-table tr:nth-child(even) td { background: var(--light-green); }
+  .styled-table tr:hover td { background: rgba(244,42,65,0.05); }
+
+  /* ── FLAG DIVIDER ── */
+  .flag-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 36px 0 28px;
+  }
+
+  .flag-divider::before, .flag-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--green));
+  }
+
+  .flag-divider::after {
+    background: linear-gradient(to left, transparent, var(--green));
+  }
+
+  .flag-dot {
+    width: 18px; height: 18px;
+    background: var(--red);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark-green);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  footer span { color: var(--red); }
+
+  /* ── EXPAND ALL BTN ── */
+  .expand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 28px;
+    transition: background 0.2s;
+  }
+
+  .expand-btn:hover { background: var(--dark-green); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    height: 3px;
+    background: var(--red);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    transition: width 0.1s;
+  }
+
+  @media (max-width: 500px) {
+    .hero { padding: 40px 16px 36px; }
+    .sun { width: 100px; height: 100px; }
+    .sun span { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-label">Mid Examination Preparation</p>
+  <div class="sun"><span>🌙</span></div>
+  <h1>Bangladesh <span>Studies</span></h1>
+  <p class="hero-sub">Chapter 7 · 9 · 14 · 15 &nbsp;|&nbsp; Complete Notes</p>
+</div>
+
+<!-- TABS -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('ch7')">📜 Ch.7 Politics</button>
+  <button class="tab-btn" onclick="showTab('ch9')">🏘️ Ch.9 Social</button>
+  <button class="tab-btn" onclick="showTab('ch14')">📚 Ch.14 Education</button>
+  <button class="tab-btn" onclick="showTab('ch15')">🎨 Ch.15 Culture</button>
+</nav>
+
+<!-- ══════════════ CHAPTER 7 ══════════════ -->
+<div class="section active" id="ch7">
+  <div class="chapter-badge">Chapter 7</div>
+  <h2 class="section-title">Political Environment of Bangladesh</h2>
+  <button class="expand-btn" onclick="expandAll('ch7')">▼ Expand All Topics</button>
+
+  <!-- 1 -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">1</div>
+      <div class="topic-title">Definition of Politics</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <div class="definition">Politics refers to the process by which individuals and groups make collective decisions, acquire and exercise power, and govern a state or organization.</div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">2</div>
+      <div class="topic-title">Features of Political Environment in Bangladesh</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Party-based Politics</strong> — Dominated by major parties like AL and BNP, often causing rivalry and instability.</li>
+        <li><strong>Hartals and Strikes</strong> — Frequent political strikes disrupt normal life and economic activities.</li>
+        <li><strong>Corruption</strong> — Widespread corruption in political institutions weakens governance.</li>
+        <li><strong>Dynastic Leadership</strong> — Political leadership is often family-based, limiting democratic participation.</li>
+        <li><strong>Weak Opposition</strong> — The opposition often lacks effective power to balance the ruling party.</li>
+        <li><strong>Militancy</strong> — Occasional extremist activity threatens political stability.</li>
+        <li><strong>Electoral Controversies</strong> — Questions about free and fair elections frequently arise.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">3</div>
+      <div class="topic-title">How Can a Sound Political System Be Developed?</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Free and Fair Elections</strong> — Ensuring neutral election commissions and transparent voting.</li>
+        <li><strong>Eradicating Corruption</strong> — Strong anti-corruption laws and independent accountability bodies.</li>
+        <li><strong>Rule of Law</strong> — Equal application of law for all citizens regardless of affiliation.</li>
+        <li><strong>Political Tolerance</strong> — Encouraging cooperation between ruling and opposition parties.</li>
+        <li><strong>Decentralization</strong> — Distributing political power to local government levels.</li>
+        <li><strong>Educated Citizenry</strong> — Raising political awareness through education and civic engagement.</li>
+        <li><strong>Independent Judiciary</strong> — Ensuring courts are free from political pressure.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">4</div>
+      <div class="topic-title">Sources of Political Power</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Legitimate Authority</strong> — Power derived from legal mandates, constitutions, and elections.</li>
+        <li><strong>Military Force</strong> — Armed forces as a source of coercive power.</li>
+        <li><strong>Economic Power</strong> — Control over wealth and resources to influence political decisions.</li>
+        <li><strong>Religious Influence</strong> — Religious leaders or institutions shaping political behavior.</li>
+        <li><strong>Public Support</strong> — Popular support gives political leaders legitimacy.</li>
+        <li><strong>Media</strong> — Control over media channels shapes public opinion and political power.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">5</div>
+      <div class="topic-title">Techniques of Gaining Political Power</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Elections</strong> — Contesting and winning elections through democratic means.</li>
+        <li><strong>Coalition Building</strong> — Forming alliances with other parties to gain majority.</li>
+        <li><strong>Propaganda</strong> — Using media, speeches, and campaigns to influence public opinion.</li>
+        <li><strong>Agitation and Movement</strong> — Mass protests and hartals to pressure the ruling government.</li>
+        <li><strong>Military Coup</strong> — Unconstitutional seizure of power through armed forces (historical in BD).</li>
+        <li><strong>Lobbying</strong> — Influencing decision-makers through direct persuasion.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">6</div>
+      <div class="topic-title">Forms of Government in Bangladesh</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Parliamentary Democracy</strong> — PM is head of government; follows parliamentary system.</li>
+        <li><strong>Unitary State</strong> — Power is centralized in the national government.</li>
+        <li><strong>Republic</strong> — Head of state (President) is elected, not a monarch.</li>
+        <li><strong>Secular State</strong> — Originally declared in the 1972 constitution; later amended.</li>
+        <li><strong>Multi-party System</strong> — Multiple political parties compete for power.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">7</div>
+      <div class="topic-title">Forms of Government by Aristotle</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <div class="definition">Aristotle classified governments based on <em>who rules</em> and <em>for whose benefit</em>.</div>
+      <table class="styled-table">
+        <thead><tr><th>Rulers</th><th>Good Form</th><th>Corrupt Form</th></tr></thead>
+        <tbody>
+          <tr><td>One</td><td>Monarchy</td><td>Tyranny</td></tr>
+          <tr><td>Few</td><td>Aristocracy</td><td>Oligarchy</td></tr>
+          <tr><td>Many</td><td>Polity</td><td>Democracy (mob rule)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">8</div>
+      <div class="topic-title">State Mechanisms of Bangladesh</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <div class="definition">The state operates through three key mechanisms: Legislature, Executive, and Judiciary.</div>
+      <ul class="points">
+        <li><strong>Legislature</strong> — Makes laws (Jatiya Sangsad / National Parliament).</li>
+        <li><strong>Executive</strong> — Implements laws (President, PM, Cabinet).</li>
+        <li><strong>Judiciary</strong> — Interprets and enforces laws (Supreme Court + lower courts).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">9</div>
+      <div class="topic-title">Legislative Branch</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Unicameral Legislature</strong> — Called the Jatiya Sangsad (National Parliament).</li>
+        <li><strong>350 Members</strong> — 300 directly elected + 50 reserved seats for women.</li>
+        <li><strong>Functions</strong> — Passing laws, approving budget, holding government accountable.</li>
+        <li><strong>Term</strong> — Members serve a 5-year term.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">10</div>
+      <div class="topic-title">Judicial Branch</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Supreme Court</strong> — Highest court, divided into Appellate Division and High Court Division.</li>
+        <li><strong>Appellate Division</strong> — Highest court of appeal in Bangladesh.</li>
+        <li><strong>High Court Division</strong> — Hears original and appellate cases.</li>
+        <li><strong>Lower Courts</strong> — District Courts, Sessions Courts, Magistrate Courts.</li>
+        <li><strong>Independence</strong> — Constitutionally independent but faces political pressure in practice.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">11</div>
+      <div class="topic-title">Executive Branch</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>President</strong> — Constitutional head of state; largely ceremonial role.</li>
+        <li><strong>Prime Minister</strong> — Real head of government; holds actual executive power.</li>
+        <li><strong>Cabinet</strong> — Group of ministers assisting the PM in governance.</li>
+        <li><strong>Accountability</strong> — The executive is responsible to the Parliament (legislature).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CHAPTER 9 ══════════════ -->
+<div class="section" id="ch9">
+  <div class="chapter-badge">Chapter 9</div>
+  <h2 class="section-title">Social Structure & Problems of Bangladesh</h2>
+  <button class="expand-btn" onclick="expandAll('ch9')">▼ Expand All Topics</button>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">1</div>
+      <div class="topic-title">Meaning of Social Structure</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <div class="definition">Social structure refers to the organized pattern of relationships, institutions, norms, and roles that define how people live together in a society.</div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">2</div>
+      <div class="topic-title">Social Problems in Bangladesh</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Poverty</strong> — A large portion of the population lives below the poverty line.</li>
+        <li><strong>Overpopulation</strong> — High density puts pressure on resources and services.</li>
+        <li><strong>Illiteracy</strong> — Low literacy rates limit social and economic progress.</li>
+        <li><strong>Child Marriage</strong> — Early marriage of girls remains a major social issue.</li>
+        <li><strong>Dowry System</strong> — Demanding money at marriage causes family conflicts and violence.</li>
+        <li><strong>Corruption</strong> — Affects all layers of society and governance.</li>
+        <li><strong>Drug Addiction</strong> — Rising substance abuse among youth is a growing concern.</li>
+        <li><strong>Gender Inequality</strong> — Women face discrimination in education, work, and family life.</li>
+        <li><strong>Trafficking</strong> — Human trafficking of women and children is a serious problem.</li>
+        <li><strong>Unemployment</strong> — High unemployment leads to poverty and crime.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">3</div>
+      <div class="topic-title">Causes of Social Problems in Bangladesh</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Poverty</strong> — Financial hardship pushes people toward crime, trafficking, and despair.</li>
+        <li><strong>Lack of Education</strong> — Ignorance sustains superstitions, dowry, and child marriage.</li>
+        <li><strong>Rapid Urbanization</strong> — Unplanned city growth creates slums and social disorder.</li>
+        <li><strong>Political Instability</strong> — Weak governance fails to address social issues effectively.</li>
+        <li><strong>Religious Extremism</strong> — Misuse of religion to justify harmful social practices.</li>
+        <li><strong>Unemployment</strong> — Idle youth are vulnerable to crime and drug addiction.</li>
+        <li><strong>Cultural Backwardness</strong> — Deep-rooted customs resist change and reform.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">4</div>
+      <div class="topic-title">Measures to Overcome Social Problems</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Poverty Reduction</strong> — Government and NGO initiatives like microcredit (Grameen Bank model).</li>
+        <li><strong>Expanding Education</strong> — Making quality education accessible to all, especially girls.</li>
+        <li><strong>Strict Law Enforcement</strong> — Enforcing laws against dowry, child marriage, and trafficking.</li>
+        <li><strong>Awareness Campaigns</strong> — Social campaigns to change harmful mindsets and traditions.</li>
+        <li><strong>Women Empowerment</strong> — Economic and educational opportunities for women.</li>
+        <li><strong>Job Creation</strong> — Expanding employment through industrialization and SMEs.</li>
+        <li><strong>Population Control</strong> — Family planning programs to manage population growth.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CHAPTER 14 ══════════════ -->
+<div class="section" id="ch14">
+  <div class="chapter-badge">Chapter 14</div>
+  <h2 class="section-title">Education in Bangladesh</h2>
+  <button class="expand-btn" onclick="expandAll('ch14')">▼ Expand All Topics</button>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">1</div>
+      <div class="topic-title">Education Structure of Bangladesh</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <div class="definition">Bangladesh follows a tiered education structure managed by the Ministry of Education and Ministry of Primary and Mass Education.</div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">2</div>
+      <div class="topic-title">Levels of Education</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Primary Level</strong> — Class 1–5 (Ages 6–11); compulsory and free.</li>
+        <li><strong>Junior Secondary</strong> — Class 6–8.</li>
+        <li><strong>Secondary Level</strong> — Class 9–10; ends with SSC exam.</li>
+        <li><strong>Higher Secondary</strong> — Class 11–12; ends with HSC exam.</li>
+        <li><strong>Tertiary Level</strong> — University/college (Bachelor's, Master's, PhD).</li>
+        <li><strong>Technical/Vocational</strong> — Diploma and trade courses parallel to mainstream education.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">3</div>
+      <div class="topic-title">Main Education Systems in Bangladesh</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>General Education</strong> — Bangla-medium schools following NCTB curriculum; SSC and HSC exams.</li>
+        <li><strong>Madrasa Education</strong> — Islamic religious education (Dakhil, Alim, Fazil, Kamil).</li>
+        <li><strong>English Medium</strong> — Private schools following O-Level and A-Level (British curriculum).</li>
+        <li><strong>Technical & Vocational</strong> — Polytechnic institutes and vocational training centers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">4</div>
+      <div class="topic-title">Problems of Education Sector in Bangladesh</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>High Dropout Rate</strong> — Many students leave school before completing primary education.</li>
+        <li><strong>Poor Quality Teaching</strong> — Shortage of trained teachers, especially in rural areas.</li>
+        <li><strong>Lack of Infrastructure</strong> — Many schools lack proper buildings, toilets, and equipment.</li>
+        <li><strong>Gender Disparity</strong> — Girls face barriers in rural and conservative areas.</li>
+        <li><strong>Overcrowded Classrooms</strong> — Too many students per teacher reduces education quality.</li>
+        <li><strong>Corruption in Examinations</strong> — Question leaks and cheating undermine the system.</li>
+        <li><strong>Curriculum Issues</strong> — Outdated curriculum not aligned with job market demands.</li>
+        <li><strong>Digital Divide</strong> — Unequal access to technology and internet for modern education.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">5</div>
+      <div class="topic-title">Causes of Backwardness in Education</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Poverty</strong> — Poor families cannot afford school fees, books, or uniforms.</li>
+        <li><strong>Child Labor</strong> — Children are sent to work instead of school.</li>
+        <li><strong>Early Marriage</strong> — Girls drop out due to early marriage.</li>
+        <li><strong>Lack of Awareness</strong> — Many rural parents do not value education.</li>
+        <li><strong>Political Interference</strong> — Education institutions are affected by political influence.</li>
+        <li><strong>Inadequate Budget</strong> — Government spends too little on education relative to need.</li>
+        <li><strong>Geographical Barriers</strong> — Remote areas lack schools and transportation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">6</div>
+      <div class="topic-title">Solutions to Education Problems</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Stipend Programs</strong> — Continue and expand stipends for girls and poor students.</li>
+        <li><strong>Teacher Training</strong> — Invest in regular training and fair pay for teachers.</li>
+        <li><strong>School Infrastructure</strong> — Build and upgrade school buildings, labs, and libraries.</li>
+        <li><strong>Curriculum Reform</strong> — Update curriculum to match modern skills and job market needs.</li>
+        <li><strong>Digitalization</strong> — Expand internet access and digital learning tools across rural areas.</li>
+        <li><strong>Anti-Corruption Measures</strong> — Monitor exams strictly and eliminate question leaks.</li>
+        <li><strong>Awareness Programs</strong> — Community programs to educate parents on the value of schooling.</li>
+        <li><strong>Increased Budget</strong> — Allocate a higher percentage of GDP to education.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CHAPTER 15 ══════════════ -->
+<div class="section" id="ch15">
+  <div class="chapter-badge">Chapter 15</div>
+  <h2 class="section-title">Culture & Value Structure of Bangladesh</h2>
+  <button class="expand-btn" onclick="expandAll('ch15')">▼ Expand All Topics</button>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">1</div>
+      <div class="topic-title">Bengali Marriage (বিয়ে)</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <div class="definition">A Bengali wedding is a rich multi-day celebration combining tradition and modernity, deeply rooted in religious and cultural customs.</div>
+      <ul class="points">
+        <li><strong>Gaye Holud</strong> — Turmeric ceremony; family applies turmeric paste on the bride/groom for blessing.</li>
+        <li><strong>Akd/Nikah</strong> — Islamic marriage contract; the formal legal and religious union.</li>
+        <li><strong>Walima</strong> — Reception feast hosted by the groom's family after the wedding.</li>
+        <li><strong>Hindu Rituals</strong> — Include Shubho Drishti, Saat Paak, and Sindur Daan.</li>
+        <li><strong>Community Event</strong> — Weddings involve music, dance, colorful decorations, and elaborate food.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">2</div>
+      <div class="topic-title">Bengali Food (বাংলার খাবার)</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <div class="definition">"Maach-e-Bhaate Bangali" — Rice and fish are the staple diet of Bengalis, forming the core of cultural food identity.</div>
+      <ul class="points">
+        <li><strong>Staple Foods</strong> — Rice, fish, dal, and bharta form everyday meals.</li>
+        <li><strong>Signature Dishes</strong> — Hilsa curry (Ilish bhuna), Shorshe Ilish, Biryani, Pitha (rice cakes).</li>
+        <li><strong>Sweets</strong> — Roshogolla, Mishti Doi, Sandesh, Chomchom.</li>
+        <li><strong>Eid Foods</strong> — Biryani, Korma, Shemai (vermicelli) are traditional during Eid.</li>
+        <li><strong>Pahela Baishakh</strong> — Panta Bhat (fermented rice) with Ilish fish is the iconic New Year dish.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">3</div>
+      <div class="topic-title">Bengali Dress (পোশাক)</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <ul class="points">
+        <li><strong>Women's Traditional</strong> — Saree, especially Jamdani (UNESCO-recognized heritage saree).</li>
+        <li><strong>Men's Traditional</strong> — Lungi and Panjabi are the traditional male attire.</li>
+        <li><strong>Festival Dress</strong> — Red and white are symbolic Pahela Baishakh colors; women wear Salwar Kameez or Saree.</li>
+        <li><strong>Urban Dress</strong> — Western clothing is common in cities, especially among youth.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="flag-divider"><div class="flag-dot"></div></div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-num">4</div>
+      <div class="topic-title">Value Structure in Bangladesh</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="topic-body">
+      <div class="definition">The value structure of Bangladesh is shaped by religion, family traditions, language pride, and the legacy of the Liberation War of 1971.</div>
+      <ul class="points">
+        <li><strong>Family Values</strong> — Joint family tradition; strong respect for elders and family bonding.</li>
+        <li><strong>Religious Values</strong> — Islam shapes moral and social conduct; other religions also contribute.</li>
+        <li><strong>Hospitality</strong> — Bangladeshis are known for warm hospitality; guests are treated with great respect.</li>
+        <li><strong>Respect for Elders</strong> — Addressing elders with honorific titles (Apa, Bhai, Chacha) is a deep norm.</li>
+        <li><strong>Community Spirit</strong> — Strong collective responsibility; helping neighbors in crisis.</li>
+        <li><strong>Language Pride</strong> — Deep reverence for Bangla, rooted in the Language Movement of 1952.</li>
+        <li><strong>Patriotism</strong> — Strong national identity shaped by the Liberation War of 1971.</li>
+        <li><strong>Tolerance</strong> — Historically, Bangladeshis have practiced communal harmony across religions.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Bangladesh Studies · Mid Examination Notes &nbsp;|&nbsp; <span>Good Luck, Muntasir! 🎯</span></p>
+  <p style="margin-top:6px; font-size:11px;">জয় বাংলা 🇧🇩</p>
+</footer>
+
+<script>
+  // Tab switching
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Toggle topic
+  function toggle(header) {
+    const topic = header.parentElement;
+    topic.classList.toggle('open');
+  }
+
+  // Expand all in section
+  function expandAll(sectionId) {
+    const section = document.getElementById(sectionId);
+    const topics = section.querySelectorAll('.topic');
+    const allOpen = [...topics].every(t => t.classList.contains('open'));
+    topics.forEach(t => allOpen ? t.classList.remove('open') : t.classList.add('open'));
+    event.target.textContent = allOpen ? '▼ Expand All Topics' : '▲ Collapse All Topics';
+  }
+
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('progress').style.width = pct + '%';
+  });
+</script>
+</body>
+</html>
